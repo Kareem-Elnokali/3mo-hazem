@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MFA System Creator{% endblock %}</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/admin-style.css' %}">
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <a href="{% url 'system_creator:dashboard' %}" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.1rem; font-weight: 700;">MFA Creator</div>
+                        <div style="font-size: 0.75rem; opacity: 0.8;">Control Panel</div>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="{% url 'system_creator:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                            <div class="sidebar-nav-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/system_creator/mfatenant/">
+                            <div class="sidebar-nav-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            Tenants
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/system_creator/mfasystemconnection/">
+                            <div class="sidebar-nav-icon">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            Connections
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/system_creator/tenantfeatures/">
+                            <div class="sidebar-nav-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            Features
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/system_creator/tenantusagestats/">
+                            <div class="sidebar-nav-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            Analytics
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/system_creator/systemsettings/">
+                            <div class="sidebar-nav-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            Settings
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/">
+                            <div class="sidebar-nav-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            Admin Panel
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-content">
+                    <h1 class="header-title">{% block page_title %}Dashboard{% endblock %}</h1>
+                    <div class="header-actions">
+                        <div class="user-menu">
+                            <i class="fas fa-user-circle"></i>
+                            <span>{{ user.username|default:"Admin" }}</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <a href="/admin/logout/" class="user-menu" style="background: var(--danger); color: white; border-color: var(--danger);">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                {% if messages %}
+                <div class="messages" style="margin-bottom: var(--spacing-lg);">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}" style="padding: var(--spacing-md); border-radius: var(--radius-md); margin-bottom: var(--spacing-sm); border: 1px solid var(--border-color);">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{% static 'js/admin-scripts.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
